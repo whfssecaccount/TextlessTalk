@@ -15,8 +15,7 @@ if (![IO.Path]::IsPathRooted($dir)) { throw '需要绝对路径' }
 New-Item -ItemType Directory -Path $dir -Force | Out-Null
 $exe = Join-Path $dir 'TextlessTalk.exe'
 if (Test-Path -LiteralPath $exe) { throw '已有程序，请按升级流程处理' }
-$release = Invoke-RestMethod 'https://api.github.com/repos/whfssecaccount/TextlessTalk/releases/latest'
-$base = "https://github.com/whfssecaccount/TextlessTalk/releases/download/$($release.tag_name)"
+$base = "https://github.com/whfssecaccount/TextlessTalk/releases/latest/download"
 $sum = (Invoke-WebRequest -UseBasicParsing "$base/SHA256SUMS.txt").Content
 if ($sum -is [byte[]]) { $sum = [Text.Encoding]::ASCII.GetString($sum) }
 if ($sum.Trim() -notmatch '^([0-9a-f]{64})\s+TextlessTalk\.exe$') { throw '校验清单格式异常' }
