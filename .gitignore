@@ -1,0 +1,12 @@
+bin/
+dist/
+Recordings/
+*.m4a
+*.wav
+*.mp3
+*.tmp
+*.exe
+*.pdb
+*.zip
+.env*
+.vs/
